@@ -29,7 +29,8 @@
 			localStorage.token,
 			$config?.features?.enable_direct_connections ? ($settings?.directConnections ?? null) : null,
 			false,
-			true
+			true,
+			$config?.features?.show_connection_prefix_in_model_name
 		);
 		return models;
 	};
@@ -375,6 +376,22 @@
 				>
 					<Switch
 						bind:state={connectionsConfig.ENABLE_BASE_MODELS_CACHE}
+						on:change={async () => {
+							updateConnectionsHandler();
+						}}
+						ariaLabelledbyId={labelId}
+					/>
+				</AdminSettingRow>
+
+				<AdminSettingRow
+					label={$i18n.t('Show Connection Prefix in Model Name')}
+					description={$i18n.t(
+						'When a connection has a Prefix ID set, also show it in each model\'s display name (e.g. "prefix: model-name"), not just its underlying ID.'
+					)}
+					let:labelId
+				>
+					<Switch
+						bind:state={connectionsConfig.SHOW_CONNECTION_PREFIX_IN_MODEL_NAME}
 						on:change={async () => {
 							updateConnectionsHandler();
 						}}

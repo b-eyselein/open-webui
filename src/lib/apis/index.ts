@@ -23,7 +23,8 @@ export const getModels = async (
 	token: string = '',
 	connections: object | null = null,
 	base: boolean = false,
-	refresh: boolean = false
+	refresh: boolean = false,
+	showConnectionPrefixInName: boolean = false
 ) => {
 	const searchParams = new URLSearchParams();
 	if (refresh) {
@@ -138,6 +139,9 @@ export const getModels = async (
 				if (prefixId) {
 					for (const model of models) {
 						model.id = `${prefixId}.${model.id}`;
+						if (showConnectionPrefixInName && model.name) {
+							model.name = `${prefixId}: ${model.name}`;
+						}
 					}
 				}
 

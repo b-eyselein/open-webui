@@ -410,6 +410,8 @@ async def get_all_models(request: Request, user: UserModel | None = None):
     # Track which backends failed so we can skip them for /api/ps
     failed_idxs: set[int] = set()
 
+    show_connection_prefix_in_name = await Config.get('models.show_connection_prefix', False)
+
     # Post-process each response: apply prefix_id, tags, model filtering
     for idx, response in enumerate(responses):
         if not response:
@@ -429,6 +431,8 @@ async def get_all_models(request: Request, user: UserModel | None = None):
         for m in response.get('models', []):
             if prefix_id:
                 m['model'] = f'{prefix_id}.{m["model"]}'
+                if show_connection_prefix_in_name and m.get('name'):
+                    m['name'] = f'{prefix_id}: {m["name"]}'
             if allowed_tags:
                 m['tags'] = allowed_tags
             if connection_type:

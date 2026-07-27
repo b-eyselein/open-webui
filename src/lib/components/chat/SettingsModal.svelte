@@ -824,7 +824,10 @@
 	const getModels = async () => {
 		return await _getModels(
 			localStorage.token,
-			$config?.features?.enable_direct_connections ? ($settings?.directConnections ?? null) : null
+			$config?.features?.enable_direct_connections ? ($settings?.directConnections ?? null) : null,
+			false,
+			false,
+			$config?.features?.show_connection_prefix_in_model_name
 		);
 	};
 
