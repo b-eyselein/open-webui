@@ -540,7 +540,10 @@
 				models.set(
 					await getModels(
 						localStorage.token,
-						$config?.features?.enable_direct_connections && ($settings?.directConnections ?? null)
+						$config?.features?.enable_direct_connections && ($settings?.directConnections ?? null),
+						false,
+						false,
+						$config?.features?.show_connection_prefix_in_model_name
 					)
 				);
 			} else {
@@ -612,7 +615,10 @@
 			models.set(
 				await getModels(
 					localStorage.token,
-					$config?.features?.enable_direct_connections && ($settings?.directConnections ?? null)
+					$config?.features?.enable_direct_connections && ($settings?.directConnections ?? null),
+					false,
+					false,
+					$config?.features?.show_connection_prefix_in_model_name
 				)
 			);
 		}
@@ -661,7 +667,10 @@
 			models.set(
 				await getModels(
 					localStorage.token,
-					$config?.features?.enable_direct_connections && ($settings?.directConnections ?? null)
+					$config?.features?.enable_direct_connections && ($settings?.directConnections ?? null),
+					false,
+					false,
+					$config?.features?.show_connection_prefix_in_model_name
 				)
 			);
 		}
@@ -746,7 +755,10 @@
 				models.set(
 					await getModels(
 						localStorage.token,
-						$config?.features?.enable_direct_connections && ($settings?.directConnections ?? null)
+						$config?.features?.enable_direct_connections && ($settings?.directConnections ?? null),
+						false,
+						false,
+						$config?.features?.show_connection_prefix_in_model_name
 					)
 				);
 			}}

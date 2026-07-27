@@ -363,6 +363,14 @@ OPENAI_API_BASE_URL = 'https://api.openai.com/v1'
 
 ENABLE_BASE_MODELS_CACHE = os.getenv('ENABLE_BASE_MODELS_CACHE', 'False').lower() == 'true'
 
+# When enabled, a connection's Prefix ID is also prepended to a model's display
+# name (not just its routable id), so models are distinguishable in the UI even
+# when the upstream API already supplies a `name` field. Defaults to off to
+# preserve existing display behavior.
+SHOW_CONNECTION_PREFIX_IN_MODEL_NAME = (
+    os.getenv('SHOW_CONNECTION_PREFIX_IN_MODEL_NAME', 'False').lower() == 'true'
+)
+
 
 ####################################
 # TOOL_SERVERS
@@ -2795,6 +2803,7 @@ DEFAULT_CONFIG = {
     'openai.api_base_urls': OPENAI_API_BASE_URLS,
     'openai.api_configs': OPENAI_API_CONFIGS,
     'models.base_models_cache': ENABLE_BASE_MODELS_CACHE,
+    'models.show_connection_prefix': SHOW_CONNECTION_PREFIX_IN_MODEL_NAME,
     'tool_server.connections': TOOL_SERVER_CONNECTIONS,
     'oauth.client.timeout': OAUTH_CLIENT_TIMEOUT,
     'terminal_server.connections': TERMINAL_SERVER_CONNECTIONS,

@@ -573,6 +573,8 @@ async def get_all_models_responses(request: Request, user: UserModel) -> list:
 
     responses = await asyncio.gather(*request_tasks)
 
+    show_connection_prefix_in_name = await Config.get('models.show_connection_prefix', False)
+
     for idx, response in enumerate(responses):
         if response:
             url = api_base_urls[idx]
@@ -598,6 +600,8 @@ async def get_all_models_responses(request: Request, user: UserModel) -> list:
 
                 if prefix_id:
                     model['id'] = f'{prefix_id}.{model.get("id", model.get("name", ""))}'
+                    if show_connection_prefix_in_name and model.get('name'):
+                        model['name'] = f'{prefix_id}: {model["name"]}'
 
                 if tags:
                     model['tags'] = tags
